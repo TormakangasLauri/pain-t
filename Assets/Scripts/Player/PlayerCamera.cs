@@ -25,19 +25,21 @@ public class PlayerCamera : MonoBehaviour
         transform.parent.Rotate(new Vector3(0, mouseInput.x * values.mouseSensitivity, 0));
 
         // Rotate camera
-        float diff = -mouseInput.y * values.mouseSensitivity;
-        float currentAngle = transform.localRotation.x;
+        transform.Rotate(-mouseInput.y * values.mouseSensitivity, 0, 0);
 
-        float newAngle = currentAngle + diff;
+        // Rotation clamping
         if (clampRotation)
         {
-            newAngle = Mathf.Clamp(newAngle, -upperAngleLimit, lowerAngleLimit);
+            Vector3 rot = transform.localRotation.eulerAngles;
+            // Angle correction
+            if (rot.x > 180) rot.x -= 360;
+            else if (rot.x < -180) rot.x += 360;
+            Debug.Log(transform.localRotation);
+
+            if (rot.x < -upperAngleLimit)
+                transform.rotation = Quaternion.Euler(-upperAngleLimit, rot.y, rot.z);
+            else if (rot.x > lowerAngleLimit)
+                transform.rotation = Quaternion.Euler(lowerAngleLimit, rot.y, rot.z);
         }
-
-        // Vector3 cameraRotation = transform.localEulerAngles;
-        // cameraRotation.x = 180;
-        // transform.localEulerAngles = cameraRotation;
-
-        transform.localRotation = Quaternion.Euler(newAngle, 0, 0);
     }
 }

@@ -415,6 +415,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.x
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 484890911106505999, guid: 6b78ba6fd300088428de080804251707, type: 3}
+      propertyPath: m_ConstrainProportionsScale
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2496357808210405209, guid: 6b78ba6fd300088428de080804251707, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -456,12 +460,20 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3158028665847986020, guid: 6b78ba6fd300088428de080804251707, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3158028665847986020, guid: 6b78ba6fd300088428de080804251707, type: 3}
       propertyPath: clampRotation
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3158028665847986020, guid: 6b78ba6fd300088428de080804251707, type: 3}
       propertyPath: upperAngleLimit
       value: 90
+      objectReference: {fileID: 0}
+    - target: {fileID: 8499096159165502818, guid: 6b78ba6fd300088428de080804251707, type: 3}
+      propertyPath: m_Constraints
+      value: 112
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
