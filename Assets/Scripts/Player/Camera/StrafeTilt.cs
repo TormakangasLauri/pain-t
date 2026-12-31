@@ -2,18 +2,20 @@ using UnityEngine;
 
 public class StrafeTilt : CameraEffect
 { 
-    [SerializeField] float degreesPerSpeed = 0.4f;
+    [SerializeField] float degreesPerUnit = 0.4f;
     [SerializeField] float sharpness = 8f;
-    float roll;
+    float rotationAngle;
 
     public override void Tick(float dt)
     {
-        Vector3 moveDirection = velocity != Vector3.zero ? velocity : Vector3.forward;
-        float sideSpeed = player.InverseTransformDirection(velocity).x;
-        float target = -sideSpeed * degreesPerSpeed;
+        // Player velocity to flat & local space
+        Vector3 flatVelocity = player.InverseTransformDirection(Vector3.ProjectOnPlane(velocity, Vector3.up));
+
+        float multiplier = Vector3.Angle(flatVelocity, new(input.move.x, 0, input.move.y)) / 180;
+        float target = -flatVelocity.magnitude * degreesPerUnit * multiplier;
 
         // frame-rate independent smoothing
-        roll = Mathf.Lerp(roll, target, 1f - Mathf.Exp(-sharpness * dt));
-        RotationOffset = Quaternion.LookRotation(moveDirection, Vector3.up) * new Vector3(0f, 0f, roll);
+        rotationAngle = Mathf.Lerp(rotationAngle, target, 1f - Mathf.Exp(-sharpness * dt));
+        RotationOffset = Quaternion.LookRotation(flatVelocity) * new Vector3(target, 0, 0);
     }
 }

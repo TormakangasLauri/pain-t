@@ -197,12 +197,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2196906552558494582}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6b8fdba5a777c993188489b7e7885f28, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StrafeTilt
-  degreesPerSpeed: 0.4
+  degreesPerUnit: 0.4
   sharpness: 8
 --- !u!1 &2403342770858113861
 GameObject:
@@ -499,5 +499,4 @@ MonoBehaviour:
   input: {fileID: 1713332596056985520}
   values: {fileID: 11400000, guid: 78c3a8a29d8be3e479f7f72add325c27, type: 2}
   clampRotation: 1
-  upperAngleLimit: 90
-  lowerAngleLimit: 90
+  LookClampAngle: {x: -90, y: 90}

@@ -8,7 +8,7 @@ public abstract class CameraEffect : MonoBehaviour
     protected Vector3 headPos;
     protected Transform player;
     Rigidbody rb;
-    PlayerInput input;
+    protected PlayerInput input;
 
     protected Vector3 velocity;
 

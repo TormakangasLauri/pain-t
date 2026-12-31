@@ -28,9 +28,7 @@ public class PlayerMovement : MonoBehaviour
         // Convert movement input to relative movement
         Vector3 movementInput = player.forward * input.move.y + player.right * input.move.x;
         
-
-        // When given input
-        if (movementInput != Vector3.zero){
+        if (movementInput != Vector3.zero){ // Input
             // Increase speed
             values.currentSpeed += Time.fixedDeltaTime * values.acceleration;
 
@@ -39,15 +37,13 @@ public class PlayerMovement : MonoBehaviour
             // Change desired movement direction
             values.currentMoveDirection = Vector3.Lerp(values.currentMoveDirection, movementInput, Time.fixedDeltaTime * values.turnSpeed);
         }
-        // No input
-        else {
+        else { // No input
             // Decrease speed
             values.currentSpeed -= Time.fixedDeltaTime * values.deceleration;
             
             // Reset movement direction
             if (values.currentSpeed < 0.01) values.currentMoveDirection = Vector3.zero;
         }
-
 
         // Clamp speed
         values.currentSpeed = Mathf.Clamp(values.currentSpeed, 0, values.maxSpeed);
@@ -59,10 +55,10 @@ public class PlayerMovement : MonoBehaviour
     public void Jump()
     {
         StartCoroutine(WaitForJumping());
+        IEnumerator WaitForJumping()
+        {
+            yield return null;
+        }
     }
 
-    IEnumerator WaitForJumping()
-    {
-        yield return null;
-    }
 }
