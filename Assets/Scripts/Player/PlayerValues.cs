@@ -16,6 +16,7 @@ public class PlayerValues : ScriptableObject
     public float jumpForce;
     [Tooltip("Extra force in the movement direction")]
     public float jumpForwardForce;
+    public float jumpInputBuffer;
 
     [Header("Walljump")]
     public float walljumpUpForce;

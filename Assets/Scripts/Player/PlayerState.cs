@@ -1,7 +1,10 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class PlayerState : MonoBehaviour
 {
+    [SerializeField] PlayerValues values;
+
     public bool grounded;
     public bool touchingWall;
     public bool jumping;
@@ -19,9 +22,17 @@ public class PlayerState : MonoBehaviour
     }
 
     void Update()
-    {
+    {   
         // GroundCheck
-        grounded = Physics.SphereCast(groundCheck.transform.position, groundCheck.radius, Vector3.down, out _, 1, LayerMask.GetMask("Terrain"));
+        if (Physics.OverlapSphere(groundCheck.transform.position, groundCheck.radius, LayerMask.GetMask("Terrain")).Length > 0)
+        {
+            grounded = true;
+            jumping = false;
+        }
+        else
+        {
+            grounded = false;
+        }
     }
 
     public Vector3 GetGroundNormal()

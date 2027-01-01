@@ -17,8 +17,9 @@ MonoBehaviour:
   acceleration: 60
   deceleration: 65
   turnSpeed: 8
-  jumpForce: 10
+  jumpForce: 5
   jumpForwardForce: 0
+  jumpInputBuffer: 0.1
   walljumpUpForce: 0
   walljumpForwardForce: 0
   walljumpAwayForce: 0

@@ -23,7 +23,7 @@ public class PlayerInput : MonoBehaviour
     public void OnJump(InputValue inputValue)
     {
         jump = inputValue.Get<float>();
-        SendMessage("Jump");
+        SendMessage("JumpInput");
     }
 
     void Update()

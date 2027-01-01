@@ -1,22 +1,31 @@
 using System.Collections;
+using System.Xml;
 using UnityEngine;
-using UnityEngine.Scripting.APIUpdating;
 
 public class PlayerMovement : MonoBehaviour
 {
+    [SerializeField] PlayerValues values;
     PlayerInput input;
     Rigidbody rb;
-    [SerializeField] PlayerValues values;
+    PlayerState state;
+
+    float jumpInputBufferTimer = 0;
 
     void Start()
     {
         input = GetComponent<PlayerInput>();
         rb = transform.parent.GetComponent<Rigidbody>();
+        state = GetComponent<PlayerState>();
     }
 
     void FixedUpdate()
     {
-        Move();
+        if (state.grounded) Move();
+        CheckToJump();
+
+        // Jump input buffer
+        if (jumpInputBufferTimer > 0) jumpInputBufferTimer -= Time.deltaTime;
+        else jumpInputBufferTimer = 0;
     }
 
     void Move()
@@ -25,7 +34,7 @@ public class PlayerMovement : MonoBehaviour
 
         float speed = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z).magnitude;
 
-        // Convert movement input to relative movement
+        // Movement input from 2D to 3D
         Vector3 movementInput = player.forward * input.move.y + player.right * input.move.x;
         
         if (movementInput != Vector3.zero){ // Input
@@ -34,7 +43,7 @@ public class PlayerMovement : MonoBehaviour
 
             // Set current movement direction if not set
             if (values.currentMoveDirection == Vector3.zero) values.currentMoveDirection = movementInput;
-            // Change desired movement direction
+            // Change movement direction
             values.currentMoveDirection = Vector3.Lerp(values.currentMoveDirection, movementInput, Time.fixedDeltaTime * values.turnSpeed);
         }
         else { // No input
@@ -52,13 +61,28 @@ public class PlayerMovement : MonoBehaviour
         rb.linearVelocity = values.currentMoveDirection * values.currentSpeed;
     }
 
-    public void Jump()
+    public void JumpInput() // Message sent from PlayerInput
     {
-        StartCoroutine(WaitForJumping());
-        IEnumerator WaitForJumping()
-        {
-            yield return null;
-        }
+        // Reset buffer time on input
+        jumpInputBufferTimer = values.jumpInputBuffer;
     }
 
+    void CheckToJump()
+    {
+        if (state.grounded && jumpInputBufferTimer > 0)
+        {
+            jumpInputBufferTimer = 0;
+            StartCoroutine(Jump());  
+        }
+
+        IEnumerator Jump()
+        {
+            Vector3 force = Vector3.up * values.jumpForce + Vector3.ProjectOnPlane(rb.linearVelocity, Vector3.up) * values.jumpForwardForce;
+            rb.AddForce(force, ForceMode.VelocityChange);
+                
+            // Wait until the player has left the ground
+            yield return new WaitUntil(()=>{ return !state.grounded; });
+            state.jumping = true;
+        }
+    }
 }
